@@ -1,0 +1,228 @@
+#====Employee=====#
+
+#api call for register
+###
+
+POST http://127.0.0.1:8000/account/employer/register/
+Content-Type: application/json
+
+{
+    "username":"Rahul4",
+    "email":"rahul@gmail.com",
+    "password":"rahul@123",
+    "phone":"8878564042"
+}
+
+# emplyee token generting
+###
+POST http://127.0.0.1:8000/account/employer/login/
+Content-Type: application/json
+
+{
+    "username":"Rahul4",
+    "password":"rahul@123"
+}
+
+#
+###
+PUT http://127.0.0.1:8000/account/employer/profile/
+Content-Type: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+{
+    "date_of_birth": "2005-10-15",
+    "bio": "Python Django Full Stack Developer passionate about building REST APIs .",
+    "gender": "male",
+    "department":"Electroncs and Communication",
+    "qualification":"B.tech",
+    "linkedin_url": "https://www.linkedin.com/in/rahul",
+    "github_url": "https://github.com/rahul"
+}
+
+#job_seeker register view
+###
+POST http://127.0.0.1:8000/account/jobseeker/register
+Content-Type: application/json
+
+{
+    "username":"abin",
+    "email":"abin@gmail.com",
+    "password":"abin@123",
+    "phone":"8378927149"
+}
+
+# job seeker jwt token gereating
+###
+POST http://127.0.0.1:8000/account/jobseeker/login/
+Content-Type: application/json
+
+{
+    "username":"abin",
+    "password":"abin@123"
+}
+
+#job seeker jwt token refresh
+###
+POST http://127.0.0.1:8000/account/jobseeker/login/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5ODYwMjcxOCwiaWF0IjoxNzk4NTE2MzE4LCJqdGkiOiJkNGJjYzRhYjM0ZDk0ZWE5YWUzMWVjZDBjODcwYWViMiIsInVzZXJfaWQiOiIyIn0.Ox5YziBbO_GWKpYAJr7C6_O_9wNzN-_cn4fofAsoMqw"
+}
+
+# job_seeker profile update view
+###
+PUT http://127.0.0.1:8000/account/jobseeker/profile/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NDMwNjkwLCJpYXQiOjE3OTc0MzAzOTAsImp0aSI6ImFmZTU0ZWUxMTY1ZTQ3OGI5OTY4OTZjZmM4MDhmYWQ2IiwidXNlcl9pZCI6IjIifQ.xUa9K3qfxl-NAeJd4h6fSIEDIYsCY_lIOEuhY4kcfdw
+
+{
+    "date_of_birth": "2003-05-15",
+    "bio": "Motivated Python Django Developer interested in backend development and REST API development.",
+    "gender": "male",
+    "department": "Software Development",
+    "qualification": "Bachelor of Arts",
+    "linkedin_url": "https://www.linkedin.com/in/abin",
+    "github_url": "https://github.com/abin"
+}
+
+# ===== JOB POST ==== #
+
+# api call for list
+###
+GET http://127.0.0.1:8000/job/add/
+Accept: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+#api call for add
+###
+
+POST http://127.0.0.1:8000/job/add/
+Content-Type: application/json
+Authorization:  Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+{
+    "title": "Python Developer",
+    "description": "We are looking for a Python Django Developer to develop and maintain web applications and REST APIs.",
+    "requirement": "Knowledge of Python, Mysql,Django, Django REST Framework",
+    "salary": 35000,
+    "notice_period": "Immediate"
+}
+
+# api for job retrieve
+###
+GET http://127.0.0.1:8000/job/add/1/
+Accept: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+
+# api for job update
+###
+PUT http://127.0.0.1:8000/job/add/1/
+content-Type: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+{
+  "title": "Java Full Stack Developer",
+  "description": "We are looking for a Java developer to develop and maintain web applications and REST APIs.",
+  "requirement": "Knowledge Java Full Stack development",
+  "salary": 30000,
+  "notice_period": "Immediate"
+}
+
+# api for job delete
+###
+DELETE http://127.0.0.1:8000/job/add/3/
+Accept: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+#======Application ====#
+
+# applying for job
+###
+POST http://127.0.0.1:8000/application/1/apply/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTE3OTA2LCJpYXQiOjE3OTg1MTc2MDYsImp0aSI6ImM4MzY0MjYyNWEwNTQyZWJhNTEwZTEwMTdhMjUwMjdiIiwidXNlcl9pZCI6IjIifQ.275x_7Nz4kmF6WJwlEAM7wtS1Z9L0OnuISozdYq4OC0
+
+{
+    "name": "Arjun Kumar",
+    "email": "arjun.kumar@example.com",
+    "phone": "9123456780"
+
+}
+
+# reteriving for application
+###
+GET http://127.0.0.1:8000/application/apply/1/
+Accept:application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTE3OTA2LCJpYXQiOjE3OTg1MTc2MDYsImp0aSI6ImM4MzY0MjYyNWEwNTQyZWJhNTEwZTEwMTdhMjUwMjdiIiwidXNlcl9pZCI6IjIifQ.275x_7Nz4kmF6WJwlEAM7wtS1Z9L0OnuISozdYq4OC0
+
+# updating for application
+###
+PUT http://127.0.0.1:8000/application/apply/1/
+Content-Type:application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTE3OTA2LCJpYXQiOjE3OTg1MTc2MDYsImp0aSI6ImM4MzY0MjYyNWEwNTQyZWJhNTEwZTEwMTdhMjUwMjdiIiwidXNlcl9pZCI6IjIifQ.275x_7Nz4kmF6WJwlEAM7wtS1Z9L0OnuISozdYq4OC0
+
+{
+  "id": 1,
+  "name": "Aravind Kumar",
+  "email": "arjun.kumar@example.com",
+  "phone": "91234567823"
+ 
+}
+
+# deleting for application
+###
+DELETE http://127.0.0.1:8000/application/apply/2/
+Accept:application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk4NTE3OTA2LCJpYXQiOjE3OTg1MTc2MDYsImp0aSI6ImM4MzY0MjYyNWEwNTQyZWJhNTEwZTEwMTdhMjUwMjdiIiwidXNlcl9pZCI6IjIifQ.275x_7Nz4kmF6WJwlEAM7wtS1Z9L0OnuISozdYq4OC0
+
+#======Company======#
+
+#api call for list
+###
+GET http://127.0.0.1:8000/company/add/
+Accept: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+#api call for add
+###
+POST http://127.0.0.1:8000/company/add/
+Content-Type: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+{
+    "name":"Google",
+    "website":"https://www.google.com",
+    "location":"Bangalore",
+    "description":"Technology company"
+}
+
+#api call for retrieve
+###
+GET http://127.0.0.1:8000/company/add/1/
+Accept: application/json
+Authorization: Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+#
+###
+PUT http://127.0.0.1:8000/company/add/1/
+Content-Type: application/json
+Authorization:  Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+{
+    "name":"Infopark",
+    "website":"https://www.infopark.com",
+    "location":"Kochi",
+    "description":"IT company"
+}
+
+#
+###
+DELETE http://127.0.0.1:8000/company/add/2/ 
+Content-Type: application/json
+Authorization:  Token c468300d019ddf9b1596dc9f09d91bebac82bdc2
+
+{
+    "id":2
+}
